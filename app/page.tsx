@@ -1,0 +1,10 @@
+import Image from 'next/image';import Lineup from '@/components/Lineup';import {wa} from '@/lib/data';
+export default function Home(){return <>
+<section className="bg-ink text-white"><div className="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+<div><p className="text-gold font-semibold">Ajah, Lagos · Dawaki, Abuja</p><h1 className="mt-5 text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.02]">Your skin, priced in the open.</h1><p className="mt-6 text-xl text-white/75 max-w-md">Treatments with the price already on them. Book on WhatsApp.</p><a className="inline-block mt-8 bg-gold text-ink px-6 py-3 rounded-[10px] font-semibold" href={wa('Hello Zuri Clinics, I would like to book a consultation (₦30,000).')}>Book a consultation</a></div>
+<Image src="/assets/hero.jpg" alt="Preview portrait photography" width={880} height={1100} priority className="w-full h-[520px] object-cover"/>
+</div></section>
+<Lineup/>
+<section className="mx-auto max-w-6xl px-5 py-8 grid md:grid-cols-2 gap-10 items-center"><Image src="/assets/analysis.jpg" alt="Preview skin assessment photography" width={800} height={600} className="w-full h-96 object-cover"/><div><h2 className="text-4xl font-semibold">Assessment before treatment.</h2><p className="mt-4 text-lg text-ink/70">Injectables, threads and transplant start with a consultation. Exact price confirmed before anything begins.</p></div></section>
+<section className="mx-auto max-w-6xl px-5 py-16"><h2 className="text-4xl font-semibold mb-8">Proof, without the noise.</h2><div className="grid md:grid-cols-3 gap-5"><div className="bg-navy text-white p-7"><p className="text-2xl font-semibold">Open prices</p><p className="mt-3 text-white/75">Every treatment carries its price. No DM for price.</p></div><div className="bg-champ p-7 md:mt-8"><p className="text-2xl font-semibold">December</p><p className="mt-3">Book any facial, get a free skin consultation.</p></div><div className="bg-gold p-7"><p className="text-2xl font-semibold">Two clinics</p><p className="mt-3">Ajah and Dawaki, one WhatsApp number.</p></div></div></section>
+</>}

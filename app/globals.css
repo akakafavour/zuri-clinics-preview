@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme{--color-navy:#0A2A5E;--color-ink:#071633;--color-gold:#C6A15B;--color-cream:#FBF6EC;--color-champ:#EFE3C8}
+html{scroll-behavior:smooth}body{overflow-x:hidden;background:#FBF6EC;color:#071633;font-family:Manrope,Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+details summary{cursor:pointer}
