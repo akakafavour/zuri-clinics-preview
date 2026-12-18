@@ -1,9 +1,30 @@
-import type {Metadata} from "next";import {Archivo,Manrope} from "next/font/google";import "./globals.css";import Nav from "@/components/Nav";import Footer from "@/components/Footer";import {WhatsAppIcon} from "@/components/Icon";import {wa} from "@/lib/data";
-const archivo=Archivo({subsets:["latin"],weight:["700","800","900"],variable:"--font-archivo"});
-const manrope=Manrope({subsets:["latin"],weight:["400","500","600","700","800"],variable:"--font-manrope"});
-export const metadata:Metadata={title:"Zuri Clinics — Be Zuri, Be Flawless",description:"Dermatology-led skin, hair and wellness care in Ajah, Lagos and Dawaki, Abuja. Open prices, WhatsApp booking."};
-export default function RootLayout({children}:{children:React.ReactNode}){
- return <html lang="en"><body className={`${archivo.variable} ${manrope.variable}`}>
- <Nav/><main>{children}</main><Footer/>
- <a href={wa("Hello Zuri Clinics, I would like to book a consultation.")} aria-label="Book on WhatsApp" className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-wa px-5 py-4 font-black text-ink shadow-2xl md:hidden"><WhatsAppIcon/>Book</a>
- </body></html>}
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight, Great_Vibes } from "next/font/google";
+import "./globals.css";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import { PreviewBadge } from "@/components/PreviewBadge";
+import { IS_PREVIEW } from "@/src/content/clinic";
+
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter-tight" });
+// Preview stand-in for her script logo file — swap for the real vector at launch.
+const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+
+export const metadata: Metadata = {
+  title: "Zuri Clinics — Be Zuri, Be Flawless",
+  description: "Skin, hair and wellness care for melanin-rich skin in Ajah, Lagos and Dawaki, Abuja. Open prices, WhatsApp booking.",
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0A2A5E" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className={`${interTight.variable} ${script.variable}`}>
+        <Nav />
+        <main>{children}</main>
+        <Footer />
+        {IS_PREVIEW && <PreviewBadge />}
+      </body>
+    </html>
+  );
+}

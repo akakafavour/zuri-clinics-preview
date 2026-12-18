@@ -1,13 +1,48 @@
 @import "tailwindcss";
-@theme{--color-navy:#0A2A5E;--color-ink:#071633;--color-gold:#C6A15B;--color-cream:#FBF6EC;--color-wa:#25D366;--font-sans:var(--font-manrope),system-ui,sans-serif;--font-display:var(--font-archivo),system-ui,sans-serif}
-html{scroll-behavior:smooth}body{background:#FBF6EC;color:#071633;font-family:var(--font-sans)}
-h1,h2,h3,.display{font-family:var(--font-display);letter-spacing:-.02em}
-:focus-visible{outline:2px solid #C6A15B;outline-offset:3px}
-.num{font-variant-numeric:tabular-nums}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.marquee{animation:marquee 36s linear infinite}
-.marquee:hover{animation-play-state:paused}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.rise{animation:rise .8s cubic-bezier(.22,1,.36,1) both}
-@media(prefers-reduced-motion:reduce){.marquee,.rise{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
-details summary::-webkit-details-marker{display:none}
+@theme {
+  --color-navy: #0A2A5E;
+  --color-ink: #071633;
+  --color-gold: #C6A15B;
+  --color-cream: #FBF6EC;
+  --color-wa: #25D366;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: #FBF6EC; color: #071633; font-family: var(--font-sans); letter-spacing: -0.011em; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; text-transform: none; }
+.section-pad { padding-block: 72px; }
+@media (min-width: 768px) { .section-pad { padding-block: 110px; } }
+.script { font-family: var(--font-script), cursive; letter-spacing: 0; }
+:focus-visible { outline: 2px solid #0A2A5E; outline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 36s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
+
+/* Hero headline mask reveal, one-shot */
+.mask-line { display: block; overflow: hidden; }
+.mask-line > span { display: block; animation: mask-up .6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes mask-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
+
+/* Booking sheet slide-up */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-in { animation: sheet-up .28s cubic-bezier(.32,.72,0,1) both; }
+
+/* Ticket row update */
+@keyframes ticket-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ticket-row { animation: ticket-rise .16s ease-out both; }
+
+details summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .rise, .mask-line > span, .sheet-in, .ticket-row { animation: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
