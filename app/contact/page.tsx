@@ -1,2 +1,7 @@
-import {wa} from '@/lib/data';
-export default function Page(){return <section className="mx-auto max-w-6xl px-5 py-16"><h1 className="text-5xl font-semibold">Hey Zuri team, my name is…</h1><p className="mt-6 text-xl text-ink/70">Tell us the treatment code, clinic and preferred day on WhatsApp. Example: Z-02, Dawaki, Saturday.</p><a className="inline-block mt-8 bg-gold text-ink px-6 py-3 rounded-[10px] font-semibold" href={wa('Hello Zuri Clinics, my name is ____. I would like to book ____ in ____ on ____.')}>Start on WhatsApp</a><p className="mt-8">0812 833 1967 · zuriclinics@yahoo.com · @zuri_clinics</p></section>}
+import Icon,{WhatsAppIcon} from "@/components/Icon";import {wa} from "@/lib/data";
+export default function Page(){return <section className="mx-auto max-w-7xl px-6 py-16">
+<h1 className="text-6xl font-black uppercase leading-[.9] sm:text-8xl">Talk<br/><span className="text-navy">to us</span></h1>
+<a href={wa("Hello Zuri Clinics, I would like to book a consultation.")} className="mt-10 flex items-center gap-4 rounded-[28px] bg-wa p-8 text-ink"><WhatsAppIcon size={44}/><span><span className="block text-3xl font-black sm:text-5xl">+234 812 833 1967</span><span className="font-bold">Fastest way to book on WhatsApp</span></span></a>
+<div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+{[["phone","Phone","+234 812 833 1967","tel:+2348128331967"],["mail","Email","zuriclinics@yahoo.com","mailto:zuriclinics@yahoo.com"],["ig","Instagram","@zuri_clinics","https://instagram.com/zuri_clinics"],["fb","Facebook","@zuriclinics","https://facebook.com/zuriclinics"]].map(([i,t,v,h])=><a key={t} href={h} className="rounded-[24px] bg-white p-7"><span className="text-gold"><Icon name={i} size={32}/></span><span className="mt-4 block text-2xl font-black">{t}</span><span className="font-semibold text-ink/65">{v}</span></a>)}
+</div></section>}

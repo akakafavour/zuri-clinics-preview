@@ -1,5 +1,13 @@
 @import "tailwindcss";
-@theme{--color-navy:#0A2A5E;--color-ink:#071633;--color-gold:#C6A15B;--color-cream:#FBF6EC;--color-champ:#EFE3C8}
-html{scroll-behavior:smooth}body{overflow-x:hidden;background:#FBF6EC;color:#071633;font-family:Manrope,Arial,sans-serif}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-details summary{cursor:pointer}
+@theme{--color-navy:#0A2A5E;--color-ink:#071633;--color-gold:#C6A15B;--color-cream:#FBF6EC;--color-wa:#25D366;--font-sans:var(--font-manrope),system-ui,sans-serif;--font-display:var(--font-archivo),system-ui,sans-serif}
+html{scroll-behavior:smooth}body{background:#FBF6EC;color:#071633;font-family:var(--font-sans)}
+h1,h2,h3,.display{font-family:var(--font-display);letter-spacing:-.02em}
+:focus-visible{outline:2px solid #C6A15B;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{animation:marquee 36s linear infinite}
+.marquee:hover{animation-play-state:paused}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s cubic-bezier(.22,1,.36,1) both}
+@media(prefers-reduced-motion:reduce){.marquee,.rise{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+details summary::-webkit-details-marker{display:none}
