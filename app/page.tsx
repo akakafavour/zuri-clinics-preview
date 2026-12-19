@@ -12,8 +12,7 @@ export default function Home(){
   <section className="hero"><div className="hero-wm">ZURI</div><div className="wrap hero-grid">
    <div className="hero-copy">
     <h1>Be Zuri,<br/>be flawless.</h1>
-    <p className="hero-sub">Dermatology-led skin, hair and wellness care in Ajah, Lagos and Dawaki, Abuja.</p>
-    <p className="price-strip">Consultation ₦30,000 · Facials from ₦55,000 · Botox &amp; fillers from ₦190,000</p>
+    <p className="hero-sub">Clinical dermatology, aesthetic medicine, and hair restoration—tailored for melanin-rich skin in Lagos and Abuja.</p>
     <BookBtn dark/>
    </div>
    <div className="hero-bento">
@@ -28,12 +27,11 @@ export default function Home(){
    <div className="cat-grid">{categories.map(c=>(
     <Link key={c.name} href="/treatments/" className="cat"><img src={c.img} alt={c.name}/><h3>{c.name}</h3></Link>))}
    </div>
-   <div className="acc">{showcase.map((t,i)=>(
-    <button key={t.slug} className={`acc-item ${active===i?"active":""}`} onMouseEnter={()=>setActive(i)} onFocus={()=>setActive(i)} onClick={()=>setActive(i)} aria-label={t.name}>
-     <img src={t.img} alt={t.name}/>
-     <span className="acc-label"><span>{t.name}</span></span>
-     <span className="acc-body"><h3>{t.name}</h3><p>{t.price}</p></span>
-    </button>))}
+   <div className="treat-grid">{showcase.map(t=>(
+    <Link key={t.slug} href={`/treatments/${t.slug}/`} className="treat-card">
+     <div className="treat-img"><img src={t.img} alt={t.name}/></div>
+     <div className="treat-body"><h3>{t.name}</h3><p>{t.price}</p></div>
+    </Link>))}
    </div>
   </section>
 
