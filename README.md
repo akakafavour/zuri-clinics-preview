@@ -1,23 +1,24 @@
 # Zuri Clinics preview
 
-Next.js 15, TypeScript, Tailwind v4. Golden Thread blueprint, mobile-first.
-Inter Tight, Title Case, weight 600, -0.035em headings, 72/110 section spacing.
-No bottom dock. One white-pill CTA per screen (navy text, small green WhatsApp glyph).
-Hero: warm portrait, navy gradient scrim, 2-line clamp headline, white price line,
-card deck held → spread on scroll → snap. Menu sheet navy, no gold outline.
-Home has no calendar: Ready When You Are band → dedicated /book page
-(calendar + preferred time, location, treatment, live ticket, WhatsApp send, FAQ).
-All booking CTAs link to /book, preselect via ?location=ajah&treatment=Z-02.
+Next.js static export. Build: `npm run build`, publish `out` (Netlify, see netlify.toml).
 
-Data contract: `src/content/clinic.ts` — IS_PREVIEW=true, verified prices only.
-Unconfirmed items (addresses, hours, reviews, team, dermatologist/technology claims,
-Laser peel, "Treatment from ₦70,000") are hidden or "shared on booking".
+## Images — upload these 11 files to the repo root
+Binary files cannot go through the Muse GitHub connector, so upload them once
+via GitHub web upload (Add file → Upload files) into the repository root,
+keeping these exact names. The build script copies them into `public/images/`
+before building, so Netlify resolves `/images/...` automatically.
 
-Preview photography in public/assets (alt: preview-stock-*), replace with clinic photos at launch.
-Script wordmark is a preview stand-in for her logo file.
+- hero.jpg — home hero / Melanin Glow
+- clinician.jpg — nav overlay / About
+- consultation.jpg — consultation card
+- facial.jpg — facials / Melanin Glow
+- injectables.jpg — Botox & fillers / PDO
+- hair.jpg — hair transplant
+- room.jpg — body & wellness / Why Zuri band / About
+- products.jpg — fat dissolving / offer texture
+- map.jpg — locations map (Ajah / Dawaki labels are HTML)
+- footer-wave.jpg — footer panoramic / contact banner
+- strip.jpg — final CTA photo strip
 
-## Deploy (Netlify, static export)
-`npm run build` outputs `out/`. Netlify: build command `npm run build`, publish `out`
-(see netlify.toml), or drag `out/` onto app.netlify.com/drop.
-Anonymous CLI preview: `npx netlify-cli deploy --prod --allow-anonymous --no-build --dir out`
-(claim within 1 hour or it is removed; password-protected until claimed).
+Until these are uploaded, the deployed site will show broken images.
+Uploading them triggers a fresh Netlify deploy automatically.

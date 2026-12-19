@@ -1,7 +1,35 @@
-import Icon,{WhatsAppIcon} from "@/components/Icon";import {wa} from "@/lib/data";
-export default function Page(){return <section className="mx-auto max-w-7xl section-pad px-5 md:px-6">
-<h1 className="text-6xl font-semibold leading-[.9] sm:text-8xl">Talk<br/><span className="text-navy">To Us</span></h1>
-<a href={wa("Hello Zuri Clinics, I would like to book a consultation.")} className="mt-10 flex items-center gap-4 rounded-[28px] bg-navy p-8 text-white"><span className="shrink-0 text-wa"><WhatsAppIcon size={36}/></span><span><span className="block text-3xl font-semibold sm:text-5xl">+234 812 833 1967</span><span className="font-bold">Fastest way to book on WhatsApp</span></span></a>
-<div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-{[["phone","Phone","+234 812 833 1967","tel:+2348128331967"],["mail","Email","zuriclinics@yahoo.com","mailto:zuriclinics@yahoo.com"],["ig","Instagram","@zuri_clinics","https://instagram.com/zuri_clinics"],["fb","Facebook","@zuriclinics","https://facebook.com/zuriclinics"]].map(([i,t,v,h])=><a key={t} href={h} className="rounded-[24px] bg-white p-7"><span className="text-gold"><Icon name={i} size={32}/></span><span className="mt-4 block text-2xl font-semibold">{t}</span><span className="font-semibold text-ink/65">{v}</span></a>)}
-</div></section>}
+"use client";
+import { useState } from "react";
+import { wa } from "@/lib/data";
+import { Socials } from "@/components/ui";
+export default function Contact(){
+ const [f,setF]=useState({name:"",contact:"",interest:"",message:""});
+ const set=(k:string,v:string)=>setF(s=>({...s,[k]:v}));
+ const msg=["Hello Zuri Clinics.",`Name: ${f.name}`,`Phone / email: ${f.contact}`,...(f.interest?[`Interest: ${f.interest}`]:[]),`Message: ${f.message}`].join("\n");
+ const ready=!!(f.name.trim()&&f.contact.trim()&&f.message.trim());
+ return <section className="wrap section">
+  <div className="contact-banner"><img src="/images/footer-wave.jpg" alt=""/></div>
+  <div className="contact-grid">
+   <div>
+    <h1>Talk to Zuri.</h1>
+    <p className="lead">We reply during clinic hours. Fastest way to book is WhatsApp.</p>
+    <Socials/>
+    <div className="channels">
+     <a className="channel" href="https://wa.me/2348128331967"><span>WhatsApp</span>+234 812 833 1967</a>
+     <a className="channel" href="tel:+2348128331967"><span>Phone</span>+234 812 833 1967</a>
+     <a className="channel" href="mailto:zuriclinics@yahoo.com"><span>Email</span>zuriclinics@yahoo.com</a>
+     <a className="channel" href="https://instagram.com/zuri_clinics"><span>Instagram</span>@zuri_clinics</a>
+     <a className="channel" href="https://facebook.com/zuriclinics"><span>Facebook</span>@zuriclinics</a>
+     <div className="channel"><span>Locations</span>Ajah, Lagos · Dawaki, Abuja</div>
+    </div>
+   </div>
+   <div className="form-card">
+    <input placeholder="Name" value={f.name} onChange={e=>set("name",e.target.value)} autoComplete="name"/>
+    <input placeholder="Phone / email" value={f.contact} onChange={e=>set("contact",e.target.value)}/>
+    <input placeholder="Treatment interest" value={f.interest} onChange={e=>set("interest",e.target.value)}/>
+    <textarea placeholder="Message" rows={5} value={f.message} onChange={e=>set("message",e.target.value)}/>
+    <a className="btn btn-dark" style={{width:"100%"}} href={ready?wa(msg):undefined} aria-disabled={!ready} target="_blank" rel="noreferrer">Book a visit</a>
+   </div>
+  </div>
+ </section>;
+}
