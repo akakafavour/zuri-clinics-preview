@@ -89,14 +89,13 @@ export function Footer(){
     </div>
    </div>
    <div className="foot-cols">
-    <div><h2 className="foot-h">Clinic</h2><Link href="/treatments/">Treatments</Link><Link href="/treatments/">Prices</Link><Link href="/book/">Book</Link><Link href="/about/">About</Link><Link href="/contact/">Contact</Link></div>
-    <div><h2 className="foot-h">Locations</h2><Link href="/locations/">Ajah, Lagos</Link><Link href="/locations/">Dawaki, Abuja</Link><p>Consultation ₦30,000</p></div>
-    <div><h2 className="foot-h">Connect</h2><a href="https://wa.me/2348128331967">WhatsApp</a><a href="tel:+2348128331967">+234 812 833 1967</a><a href="mailto:zuriclinics@yahoo.com">zuriclinics@yahoo.com</a><a href="https://instagram.com/zuri_clinics">@zuri_clinics</a><a href="https://facebook.com/zuriclinics">@zuriclinics</a></div>
+    <div><h2 className="foot-h">Clinic</h2><Link href="/treatments/">Treatments</Link><Link href="/treatments/#prices">Prices</Link><Link href="/about/">About</Link><Link href="/contact/">Contact</Link></div>
+    <div><h2 className="foot-h">Locations</h2><Link href="/locations/#ajah">Ajah, Lagos</Link><Link href="/locations/#dawaki">Dawaki, Abuja</Link><p>Consultation ₦30,000</p></div>
+    <div><h2 className="foot-h">Connect</h2><a href="https://wa.me/2348128331967">WhatsApp</a><a href="mailto:zuriclinics@yahoo.com">zuriclinics@yahoo.com</a><a href="https://instagram.com/zuri_clinics">@zuri_clinics</a><a href="https://facebook.com/zuriclinics">@zuriclinics</a></div>
     <div><h2 className="foot-h">Promise</h2><p>Dermatology-led care</p><p>Melanin-skin focus</p><p>Open prices</p><p>December offer — 20% off</p></div>
    </div>
    <div className="legal">
     <p>© 2026 Zuri Clinics · Ajah, Lagos · Dawaki, Abuja</p>
-    <Socials light/>
    </div>
   </div>
  </footer>;

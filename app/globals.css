@@ -276,3 +276,7 @@ p{margin:0}.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
  .hero-foot .btn,.sec-head .btn,.standards-card .btn,.feature .btn,.loc-grid .btn{width:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Footer audit 2026-12-20: deduped footer (phone/Book/socials once each);
+   Prices/Ajah/Dawaki now land on their own anchors, clear of the sticky nav. */
+#prices,#ajah,#dawaki{scroll-margin-top:110px}

@@ -11,7 +11,7 @@ export default function Treatments(){
   <section className="wrap"><div className="cat-grid">{categories.map(c=>(
    <div key={c.name} className="cat"><img src={c.img} alt=""/><p className="cat-title">{c.name}</p></div>))}
   </div></section>
-  <section className="wrap" style={{paddingBottom:20}}>
+  <section className="wrap" id="prices" style={{paddingBottom:20}}>
    {groups.map(g=><div key={g}><h2 className="group-h">{g}</h2><div className="price-list">
     {treatments.filter(t=>t.cat===g).map(t=><div key={t.slug}>
      <button className="price-row" onClick={()=>setOpen(open===t.slug?null:t.slug)} aria-expanded={open===t.slug} aria-controls={`price-${t.slug}`}>

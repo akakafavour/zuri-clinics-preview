@@ -7,8 +7,8 @@ export default function Locations(){
     <span className="pin-label pin-ajah" aria-hidden="true">Ajah</span><span className="pin-label pin-dawaki" aria-hidden="true">Dawaki</span>
    </div>
    <div className="loc-cards">
-    <div className="loc-big"><h2>Ajah, Lagos</h2><p>Consultation ₦30,000</p><BookBtn dark/></div>
-    <div className="loc-big"><h2>Dawaki, Abuja</h2><p>Consultation ₦30,000</p><BookBtn dark/></div>
+    <div className="loc-big" id="ajah"><h2>Ajah, Lagos</h2><p>Consultation ₦30,000</p><BookBtn dark/></div>
+    <div className="loc-big" id="dawaki"><h2>Dawaki, Abuja</h2><p>Consultation ₦30,000</p><BookBtn dark/></div>
    </div>
    <div className="dark-block"><h2>Getting to us</h2>
     <p>Book a visit and we confirm your slot, location and directions on WhatsApp at +234 812 833 1967.</p>
