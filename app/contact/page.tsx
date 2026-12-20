@@ -24,11 +24,16 @@ export default function Contact(){
     </div>
    </div>
    <div className="form-card">
-    <input placeholder="Name" value={f.name} onChange={e=>set("name",e.target.value)} autoComplete="name"/>
-    <input placeholder="Phone / email" value={f.contact} onChange={e=>set("contact",e.target.value)}/>
-    <input placeholder="Treatment interest" value={f.interest} onChange={e=>set("interest",e.target.value)}/>
-    <textarea placeholder="Message" rows={5} value={f.message} onChange={e=>set("message",e.target.value)}/>
-    <a className="btn btn-dark" style={{width:"100%"}} href={ready?wa(msg):undefined} aria-disabled={!ready} target="_blank" rel="noreferrer">Book a visit</a>
+    <label className="field-label" htmlFor="contact-name">Name</label>
+    <input id="contact-name" placeholder="Name" value={f.name} onChange={e=>set("name",e.target.value)} autoComplete="name"/>
+    <label className="field-label" htmlFor="contact-contact">Phone / email</label>
+    <input id="contact-contact" placeholder="Phone / email" value={f.contact} onChange={e=>set("contact",e.target.value)} autoComplete="email"/>
+    <label className="field-label" htmlFor="contact-interest">Treatment interest</label>
+    <input id="contact-interest" placeholder="Treatment interest" value={f.interest} onChange={e=>set("interest",e.target.value)}/>
+    <label className="field-label" htmlFor="contact-message">Message</label>
+    <textarea id="contact-message" placeholder="Message" rows={5} value={f.message} onChange={e=>set("message",e.target.value)}/>
+    <a className="btn btn-dark" style={{width:"100%"}} href={ready?wa(msg):undefined} aria-disabled={!ready} aria-describedby={ready?undefined:"contact-hint"} target="_blank" rel="noreferrer">Book a visit</a>
+    {!ready && <p className="form-hint" id="contact-hint">Add your name, phone or email, and a message to continue.</p>}
    </div>
   </div>
  </section>;

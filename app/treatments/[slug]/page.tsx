@@ -15,12 +15,12 @@ export default async function Detail({params}:{params:Promise<{slug:string}>}){
    <h2 style={{margin:"52px 0 16px"}}>Who it is for</h2><p style={{fontSize:18}}>{t.who}</p>
    <h2 style={{margin:"44px 0 20px"}}>What happens</h2>
    <div className="steps" style={{gridTemplateColumns:"1fr 1fr",marginTop:0}}>
-    {[["Consultation","Assessment before any treatment plan."],["Plan & price","Final price confirmed before you proceed."],["Treatment","Dermatology-led care for melanin-rich skin."],["Aftercare","Aftercare guidance and follow-up."]].map(([a,d],i)=>(
-     <div className="step" key={a}><div className="step-num">{i+1}</div><h3>{a}</h3><p>{d}</p></div>))}
+    {[["Consultation","Assessment before any treatment plan."],["Plan & price","Final price confirmed before you proceed."],["Treatment","Dermatology-led care for melanin-rich skin."],["Aftercare","Aftercare guidance and follow-up."]].map(([a,d])=>(
+     <div className="step" key={a}><h3>{a}</h3><p>{d}</p></div>))}
    </div>
    <h2 style={{margin:"44px 0 20px"}}>Related treatments</h2>
    {related.map(r=><Link key={r.slug} href={`/treatments/${r.slug}/`} className="rel-row"><span>{r.name}</span><span>{r.price}</span></Link>)}
   </div>
-  <div className="detail-img"><img src={t.img} alt={t.name}/></div>
+  <div className="detail-img"><img src={t.img} alt={`${t.name} at Zuri Clinics`}/></div>
  </div></section>;
 }

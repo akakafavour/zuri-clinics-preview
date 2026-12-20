@@ -4,7 +4,7 @@ export default function Locations(){
   <section className="wrap page-head"><h1>Our Clinics</h1><p>Exact address and opening hours are shared when you book.</p></section>
   <section className="wrap" style={{paddingBottom:72}}>
    <div className="mapbox"><img src="/images/map.jpg" alt="Map with Ajah and Dawaki locations"/>
-    <span className="pin-label pin-ajah">Ajah</span><span className="pin-label pin-dawaki">Dawaki</span>
+    <span className="pin-label pin-ajah" aria-hidden="true">Ajah</span><span className="pin-label pin-dawaki" aria-hidden="true">Dawaki</span>
    </div>
    <div className="loc-cards">
     <div className="loc-big"><h2>Ajah, Lagos</h2><p>Consultation ₦30,000</p><BookBtn dark/></div>
